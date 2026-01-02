@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan | Kharisma & Nurul</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#111;color:#fff}
+
+/* COVER */
+.cover{
+min-height:100vh;
+background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+url('https://images.unsplash.com/photo-1523438885200-e635ba2c371e');
+background-size:cover;background-position:center;
+display:flex;align-items:center;justify-content:center;
+text-align:center;padding:20px
+}
+.cover h1{font-family:'Playfair Display',serif;font-size:38px}
+.cover p{margin:15px 0 30px}
+button{
+padding:14px 30px;border-radius:40px;border:none;
+background:#c9a24d;color:#000;font-size:16px;cursor:pointer
+}
+
+/* CONTENT */
+.content{display:none;background:#fff;color:#333}
+.section{padding:60px 20px;text-align:center}
+.section h2{
+font-family:'Playfair Display',serif;
+font-size:30px;margin-bottom:20px;color:#c9a24d
+}
+.names{font-family:'Playfair Display',serif;font-size:36px;margin:20px 0}
+.date{letter-spacing:1px}
+
+/* COUNTDOWN */
+.countdown{display:flex;justify-content:center;gap:15px;margin-top:30px}
+.countdown div{
+background:#111;color:#fff;padding:15px;
+border-radius:10px;min-width:70px
+}
+
+/* BUTTON */
+.btn{
+display:inline-block;margin-top:20px;
+padding:14px 28px;border-radius:40px;
+text-decoration:none;font-size:16px
+}
+
+/* FOOTER */
+.footer{background:#111;color:#aaa;padding:30px;text-align:center}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- COVER -->
+<div class="cover" id="cover">
+<div>
+<h1>Undangan Pernikahan</h1>
+<p>Kepada Yth.<br><b id="guestName">Bapak/Ibu/Saudara/i</b></p>
+<button onclick="openInvitation()">Buka Undangan</button>
+</div>
+</div>
+
+<!-- CONTENT -->
+<div class="content" id="content">
+
+<div class="section">
+<h2>Assalamu’alaikum Wr. Wb.</h2>
+<p>Dengan memohon rahmat dan ridho Allah SWT,<br>
+kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami</p>
+
+<div class="names">Kharisma<br>&<br>Nurul</div>
+<div class="date">Sabtu, 12 April 2026</div>
+
+<div class="countdown">
+<div><span id="days">0</span><br>Hari</div>
+<div><span id="hours">0</span><br>Jam</div>
+<div><span id="minutes">0</span><br>Menit</div>
+<div><span id="seconds">0</span><br>Detik</div>
+</div>
+</div>
+
+<!-- LOKASI -->
+<div class="section">
+<h2>Lokasi Acara</h2>
+<p>Gedung / Alamat Acara</p>
+
+<iframe
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3"
+width="100%" height="300"
+style="border:0;border-radius:15px"
+loading="lazy"></iframe>
+
+<a class="btn" style="background:#c9a24d;color:#000"
+href="https://maps.google.com" target="_blank">
+Buka di Google Maps
+</a>
+</div>
+
+<!-- RSVP -->
+<div class="section">
+<h2>Konfirmasi Kehadiran</h2>
+<p>Mohon konfirmasi kehadiran melalui WhatsApp</p>
+
+<a class="btn" style="background:#25D366;color:#fff"
+href="https://wa.me/6281234567890?text=Assalamu’alaikum%20Wr.%20Wb.%0ASaya%20${encodeURIComponent('akan hadir di pernikahan Kharisma dan Nurul')}"
+target="_blank">
+💬 RSVP via WhatsApp
+</a>
+</div>
+
+<!-- AMPLOP DIGITAL -->
+<div class="section">
+<h2>Amplop Digital</h2>
+<p>Doa restu Anda adalah hadiah terindah bagi kami</p>
+
+<p><b>Bank BCA</b><br>1234567890<br>a.n. Kharisma</p>
+<p><b>DANA</b><br>081234567890<br>a.n. Nurul</p>
+
+<p style="font-size:14px;color:#777">
+Silakan transfer sesuai keikhlasan 🤍
+</p>
+</div>
+
+<div class="footer">
+Terima kasih atas doa dan restunya 🤍
+</div>
+
+</div>
+
+<script>
+// OPEN INVITATION
+function openInvitation(){
+document.getElementById('cover').style.display='none';
+document.getElementById('content').style.display='block';
+document.getElementById('music').play();
+}
+
+// COUNTDOWN
+const targetDate=new Date("2026-04-12T08:00:00").getTime();
+setInterval(()=>{
+const now=new Date().getTime();
+const diff=targetDate-now;
+if(diff>0){
+days.innerText=Math.floor(diff/(1000*60*60*24));
+hours.innerText=Math.floor((diff/(1000*60*60))%24);
+minutes.innerText=Math.floor((diff/(1000*60))%60);
+seconds.innerText=Math.floor((diff/1000)%60);
+}
+},1000);
+
+// NAMA TAMU DARI LINK
+const params=new URLSearchParams(window.location.search);
+const guest=params.get('to');
+if(guest){
+document.getElementById('guestName').innerText=guest;
+}
+</script>
+
+</body>
+</html>
